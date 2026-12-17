@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11131b">
+  <title>NEXUS — Connect Together</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- LOGIN / ROOM SCREEN -->
+    <section id="entryScreen" class="entry-screen">
+      <div class="entry-card">
+
+        <div class="logo">N</div>
+
+        <h1>NEXUS<span>.</span></h1>
+        <p class="subtitle">Your space. Your people.</p>
+
+        <label>Display name</label>
+        <input id="username" maxlength="24"
+               placeholder="Enter your username">
+
+        <button id="createRoom" class="primary">
+          Create a room
+        </button>
+
+        <div class="separator">OR JOIN A ROOM</div>
+
+        <input id="roomInput"
+               placeholder="Enter room invite code">
+
+        <button id="joinRoom" class="secondary">
+          Join room
+        </button>
+
+        <p id="entryError" class="error"></p>
+
+      </div>
+    </section>
+
+    <!-- CHAT SCREEN -->
+    <section id="chatScreen" class="chat-screen hidden">
+
+      <aside class="sidebar">
+
+        <div class="brand">
+          <div class="brand-logo">N</div>
+          <h2>NEXUS</h2>
+        </div>
+
+        <div class="side-heading">YOUR ROOM</div>
+
+        <div class="room-display">
+          <span>#</span>
+          <span id="roomName">general</span>
+        </div>
+
+        <div class="side-heading">
+          MEMBERS
+          <span id="memberCount">0</span>
+        </div>
+
+        <div id="memberList" class="member-list"></div>
+
+        <div class="profile">
+          <div class="avatar" id="myAvatar">U</div>
+          <div>
+            <strong id="myUsername">User</strong>
+            <small>Online</small>
+          </div>
+          <button id="leaveRoom" title="Leave room">↪</button>
+        </div>
+
+      </aside>
+
+      <main class="chat-area">
+
+        <header class="topbar">
+
+          <div>
+            <h3># general</h3>
+            <p>Group conversation</p>
+          </div>
+
+          <div class="top-buttons">
+            <button id="inviteButton" class="secondary small">
+              Invite
+            </button>
+
+            <button id="callButton" class="primary small">
+              ☎ Join call
+            </button>
+          </div>
+
+        </header>
+
+        <!-- VOICE CALL -->
+        <div id="callPanel" class="call-panel hidden">
+          <div>
+            <strong>Voice channel</strong>
+            <span id="callStatus">Connected</span>
+          </div>
+
+          <div class="call-controls">
+            <button id="muteButton" class="secondary">
+              Mute
+            </button>
+
+            <button id="leaveCall" class="danger">
+              Leave call
+            </button>
+          </div>
+        </div>
+
+        <!-- MESSAGES -->
+        <div id="messages" class="messages">
+
+          <div class="welcome">
+            <div class="welcome-symbol">✦</div>
+            <h2>Welcome to NEXUS</h2>
+            <p>Your group conversation starts here.</p>
+          </div>
+
+        </div>
+
+        <!-- MESSAGE INPUT -->
+        <form id="messageForm" class="message-form">
+
+          <input id="messageInput"
+                 maxlength="1000"
+                 placeholder="Message #general"
+                 autocomplete="off">
+
+          <button type="submit" class="send-button">
+            ➤
+          </button>
+
+        </form>
+
+      </main>
+
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- PeerJS connection library -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+  <!-- Main application -->
+  <script src="script.js"></script>
+
+</body>
+</html>
