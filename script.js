@@ -27,8 +27,12 @@ function error(message) {
 function showChat() {
   $("entryScreen").classList.add("hidden");
   $("chatScreen").classList.remove("hidden");
+
   $("myUsername").textContent = myName;
   $("myAvatar").textContent = myName[0].toUpperCase();
+
+  $("roomName").textContent = "NEXUS room";
+  $("chatRoomTitle").textContent = "# NEXUS room";
 }
 
 function addMessage(data) {
@@ -129,7 +133,8 @@ function createHostRoom() {
   roomId = peer.id;
 
   showChat();
-  $("roomName").textContent = "NEXUS room";
+ $("roomName").textContent = "NEXUS room";
+ $("chatRoomTitle").textContent = "# NEXUS room";
   updateMembers();
 
   history.replaceState({}, "", "?room=" + roomId);
@@ -168,9 +173,10 @@ function createHostRoom() {
   });
 }
 
-function publishMessage(text) {
+function publishMessage(text, senderId = peer.id) {
+  const sender = members.get(senderId);
   const message = {
-    name: myName,
+    name: sender ? sender.name : myName,
     text,
     time: new Date().toISOString()
   };
